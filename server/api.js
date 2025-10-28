@@ -11,7 +11,7 @@ app.use(express.json());
 
 app.get('/users/:userid', (req, res)=>{
     mongoClient.connect(conString).then(clientObj=>{
-         var database = clientObj.db("todo");
+         var database = clientObj.db("to-do");
          database.collection('users').findOne({user_id:req.params.userid}).then(user=>{
 
                 res.send(user);
@@ -23,7 +23,7 @@ app.get('/users/:userid', (req, res)=>{
 
 app.get('/appointments/:userid', (req, res)=>{
     mongoClient.connect(conString).then(clientObj=>{
-         var database = clientObj.db("todo");
+         var database = clientObj.db("to-do");
          database.collection('appointments').find({user_id:req.params.userid}).toArray().then(documents=>{
               res.send(documents);
               res.end();
@@ -33,7 +33,7 @@ app.get('/appointments/:userid', (req, res)=>{
 
 app.get('/appointment/:id', (req, res)=>{
     mongoClient.connect(conString).then(clientObj=>{
-         var database = clientObj.db("todo");
+         var database = clientObj.db("to-do");
          database.collection('appointments').findOne({appointment_id:parseInt(req.params.id)}).then(document=>{
             res.send(document);
             res.end();
@@ -51,7 +51,7 @@ app.post('/register-user', (req, res)=>{
     }
 
     mongoClient.connect(conString).then(clientObj=>{
-        var database = clientObj.db("todo");
+        var database = clientObj.db("to-do");
         database.collection('users').insertOne(user).then(()=>{
               console.log('User Registered');
               res.end();
@@ -70,7 +70,7 @@ app.post('/add-appointment', (req, res)=>{
     };
 
     mongoClient.connect(conString).then(clientObj=>{
-        var database = clientObj.db("todo");
+        var database = clientObj.db("to-do");
         database.collection('appointments').insertOne(appointment).then(()=>{
               console.log('Appointment Added');
               res.end();
@@ -91,7 +91,7 @@ app.put('/edit-appointment/:id', (req, res)=>{
     };
 
     mongoClient.connect(conString).then(clientObj=>{
-        var database = clientObj.db("todo");
+        var database = clientObj.db("to-do");
         database.collection('appointments').updateOne({appointment_id:id},{$set:appointment})
         .then(()=>{
             console.log('Appointment Updated');
@@ -104,7 +104,7 @@ app.delete('/delete-appointment/:id', (req, res)=>{
     var id = parseInt(req.params.id);
 
     mongoClient.connect(conString).then(clientObj=>{
-        var database = clientObj.db("todo");
+        var database = clientObj.db("to-do");
         database.collection('appointments').deleteOne({appointment_id:id})
         .then(()=>{
             console.log('Appointment Deleted');
